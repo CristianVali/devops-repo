@@ -1,33 +1,61 @@
 # DevOps Repo — Flask App with CI/CD to Cloud Run
 
-Flask app containerized with Docker, deployed to Google Cloud Run, with automated CI/CD via Cloud Build.
+This project demonstrates a complete CI/CD pipeline on Google Cloud. A simple Flask application is containerized with Docker, stored in Artifact Registry, and automatically deployed to Cloud Run using Cloud Build.
 
-## Stack
-Python/Flask · Gunicorn · Docker · Google Artifact Registry · Cloud Run · Cloud Build
+## Tech Stack
 
-## Structure
+- Python / Flask
+- Gunicorn
+- Docker
+- Google Cloud Build
+- Google Artifact Registry
+- Google Cloud Run
+
+## Project Structure
 
 ```
 devops-repo/
-├── main.py # Flask app
+├── main.py
 ├── requirements.txt
 ├── templates/
 ├── Dockerfile
-└── cloudbuild.yaml # CI/CD pipeline
+└── cloudbuild.yaml
 ```
 
-## How it works
-1. **Build** — Docker image built from `Dockerfile`, tagged with commit SHA
-2. **Push** — image uploaded to Artifact Registry
-3. **Deploy** — Cloud Build automatically deploys the new image to Cloud Run on every push to `main`
+## CI/CD Pipeline
+
+```
+GitHub (main)
+      │
+      ▼
+Cloud Build
+      │
+      ▼
+Docker Build
+      │
+      ▼
+Artifact Registry
+      │
+      ▼
+Cloud Run
+```
+
+On every push to the `main` branch, Cloud Build:
+
+1. Builds the Docker image.
+2. Tags it with the Git commit SHA.
+3. Pushes it to Artifact Registry.
+4. Deploys the latest version to Cloud Run.
 
 ## Run locally
+
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
 
-Or with Docker:
+### Or with Docker
+
 ```bash
 docker build -t devops-image .
 docker run -p 8080:8080 devops-image
