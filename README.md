@@ -1,4 +1,3 @@
-markdown
 # DevOps Repo — Flask App with CI/CD to Cloud Run
 
 Flask app containerized with Docker, deployed to Google Cloud Run, with automated CI/CD via Cloud Build.
