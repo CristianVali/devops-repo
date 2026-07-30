@@ -7,13 +7,14 @@ Python/Flask · Gunicorn · Docker · Google Artifact Registry · Cloud Run · C
 
 ## Structure
 
+```
 devops-repo/
 ├── main.py # Flask app
 ├── requirements.txt
 ├── templates/
 ├── Dockerfile
 └── cloudbuild.yaml # CI/CD pipeline
-
+```
 
 ## How it works
 1. **Build** — Docker image built from `Dockerfile`, tagged with commit SHA
