@@ -15,11 +15,13 @@ This project demonstrates a complete CI/CD pipeline on Google Cloud. A simple Fl
 
 ```
 devops-repo/
-├── main.py
-├── requirements.txt
-├── templates/
-├── Dockerfile
-└── cloudbuild.yaml
+├── main.py              # Flask application
+├── requirements.txt     # Python dependencies
+├── templates/           # HTML templates
+├── Dockerfile           # How the container image is built
+├── cloudbuild.yaml     # Build and deploy steps for Cloud Build
+└── docs/
+    └── troubleshooting.md
 ```
 
 ## CI/CD Pipeline
